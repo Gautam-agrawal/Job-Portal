@@ -11,13 +11,17 @@ const jobSchema = new mongoose.Schema({
         required:true
     },
     requirements:{
-        type:String,
+        type:[String],
     },
     salary:{
         type:Number,
         required:true
     },
-    Location:{
+    experienceLevel:{
+        type:Number,
+        required:true,
+    },
+    location:{
         type:String,
         required:true
     },
@@ -39,7 +43,7 @@ const jobSchema = new mongoose.Schema({
         ref:'User',
         required: true
     },
-    application:[
+    applications:[
         {
             type:mongoose.Schema.Types.ObjectId,
             ref:'Application',
